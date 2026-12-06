@@ -68,9 +68,9 @@
     "precip_24h": {
       "image": "lix_station_precip_24h_latest.png",
       "csv": "station_precip_24h_latest.csv",
-      "station_count": 410,
-      "used_in_contours": 319,
-      "excluded": 91,
+      "station_count": 432,
+      "used_in_contours": 291,
+      "excluded": 141,
       "region": "full",
       "region_label": "Full LIX Area",
       "status": "ok",
@@ -87,9 +87,9 @@
     "air_temp_latest": {
       "image": "lix_station_air_temp_latest.png",
       "csv": "station_air_temp_latest.csv",
-      "station_count": 415,
+      "station_count": 417,
       "used_in_contours": 405,
-      "excluded": 10,
+      "excluded": 12,
       "region": "full",
       "region_label": "Full LIX Area",
       "status": "ok",
@@ -106,8 +106,8 @@
     "air_temp_daily_min": {
       "image": "lix_station_air_temp_daily_min_latest.png",
       "csv": "station_air_temp_daily_min_latest.csv",
-      "station_count": 448,
-      "used_in_contours": 437,
+      "station_count": 445,
+      "used_in_contours": 434,
       "excluded": 11,
       "region": "full",
       "region_label": "Full LIX Area",
@@ -143,11 +143,11 @@
     }
   },
   "current_temperature_timing": {
-    "air_temp_latest_obs_median_utc": "2026-12-06T08:50:00+00:00",
-    "air_temp_latest_obs_target_utc": "2026-12-06T08:00:00+00:00",
-    "air_temp_latest_obs_min_utc": "2026-12-06T07:30:00+00:00",
-    "air_temp_latest_obs_max_utc": "2026-12-06T09:08:00+00:00",
-    "air_temp_latest_valid_utc": "2026-12-06T08:00:00+00:00",
+    "air_temp_latest_obs_median_utc": "2026-12-06T17:50:00+00:00",
+    "air_temp_latest_obs_target_utc": "2026-12-06T17:00:00+00:00",
+    "air_temp_latest_obs_min_utc": "2026-12-06T16:30:00+00:00",
+    "air_temp_latest_obs_max_utc": "2026-12-06T18:08:00+00:00",
+    "air_temp_latest_valid_utc": "2026-12-06T17:00:00+00:00",
     "air_temp_latest_grid_model": "RTMA",
     "air_temp_latest_grid_lag_hours": 0.0
   }
