@@ -6,6 +6,8 @@ on:
       - 'scripts/fetch_lix_obs.py'
       - 'scripts/build_lix_obs_maps.py'
       - 'scripts/station_layout.py'
+      - 'scripts/station_geography.py'
+      - 'data/station_reference/**'
       - 'scripts/patch_station_map_layout.py'
       - 'scripts/build_4panel.py'
       - 'data/manual_station_excludes.json'

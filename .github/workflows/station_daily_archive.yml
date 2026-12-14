@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/build_lix_obs_archive_maps.py'
       - 'scripts/station_layout.py'
+      - 'scripts/station_geography.py'
+      - 'data/station_reference/**'
       - 'scripts/build_station_daily_archive.py'
   workflow_dispatch:
     inputs:

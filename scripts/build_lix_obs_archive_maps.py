@@ -693,7 +693,8 @@ def plot_dataset(
     outside_gdf = gpd.GeoDataFrame(geometry=[outside_geom], crs=geo.plot_domain.crs)
     outside_gdf.plot(ax=ax, facecolor="white", edgecolor="none", alpha=0.30, zorder=2)
 
-    geo.counties.plot(ax=ax, facecolor="none", edgecolor="#9a9a9a", linewidth=0.55, zorder=3)
+    if not is_regional:
+        geo.counties.plot(ax=ax, facecolor="none", edgecolor="#9a9a9a", linewidth=0.55, zorder=3)
     geo.states.plot(ax=ax, facecolor="none", edgecolor="#555555", linewidth=1.4, zorder=4)
     geo.lix.boundary.plot(ax=ax, color="black", linewidth=2.2, zorder=5)
 
@@ -701,7 +702,7 @@ def plot_dataset(
     if not is_regional:
         points = df_g.head(0) if dataset_key == "precip_24h" else thin_label_points_by_distance(
             df_g, value_col=value_col, max_labels=145, min_distance_km=16.0)
-    finish_map(ax, geo, config, points, is_regional)
+    finish_map(ax, geo, config, points, region_key)
 
     png_name = png_name_for_region(config["png"], region_config)
     png_path = DOCS_DIR / png_name

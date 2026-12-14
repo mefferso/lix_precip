@@ -7,6 +7,8 @@ import numpy as np
 from matplotlib.patches import Rectangle
 from matplotlib.transforms import offset_copy
 
+from station_geography import place_labels, references
+
 DPI = 170
 STROKE = 2.5
 
@@ -148,12 +150,13 @@ def priorities(rows, values):
         yield (not good[i], -int(extreme), -contrast, len(nearby))
 
 
-def annotate(ax, points, cities, config, gap=2):
+def annotate(ax, points, cities, config, gap=2, *, occupied=None):
     """Greedy maximal packing at output DPI. Keep station coordinates fixed."""
     unit = ax.figure.dpi / 72
     pad = (STROKE + gap) * unit / 2
     frame = ax.bbox.padded(-unit)
-    occupied = cities_on_map(ax, cities, frame, pad)
+    if occupied is None:  # Full-area products keep their existing city reservations.
+        occupied = cities_on_map(ax, cities, frame, pad)
     col = config["value_col"]
     rows = sorted((r for r in points.itertuples() if ax.viewLim.contains(*r.geometry.coords[0])),
                   key=lambda r: (r.geometry.x, r.geometry.y, r.stid, getattr(r, col),
@@ -180,6 +183,7 @@ def annotate(ax, points, cities, config, gap=2):
             selected.append(i)
         else:
             text.remove()
+
     def metrics(indices):
         cells = {tuple(((ax.transData.transform(rows[i].geometry.coords[0]) - ax.bbox.min)
                         / ax.bbox.size * 6).astype(int)) for i in indices}
@@ -188,7 +192,8 @@ def annotate(ax, points, cities, config, gap=2):
     return [rows[i].stid for i in selected]
 
 
-def finish_map(ax, geo, config, points, regional):
+def finish_map(ax, geo, config, points, region_key):
+    regional = region_key != "full"
     x0, y0, x1, y1 = geo.plot_domain.total_bounds
     ax.set(xlim=(x0, x1), ylim=(y0, y1), aspect="equal", xticks=[], yticks=[],
            xlabel="", ylabel="")
@@ -196,4 +201,10 @@ def finish_map(ax, geo, config, points, regional):
     if not regional:
         draw_inset(ax.figure, geo)
     legend(ax, config, regional)
-    annotate(ax, points, geo.cities, config)
+    if regional:
+        lines = references(ax, region_key, geo.counties)
+        occupied = []
+        annotate(ax, points, geo.cities, config, occupied=occupied)
+        place_labels(ax, region_key, lines, occupied, available, geo.lix.boundary.union_all())
+    else:
+        annotate(ax, points, geo.cities, config)
