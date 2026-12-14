@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/build_lix_obs_archive_maps.py'
+      - 'scripts/station_layout.py'
       - 'scripts/build_station_daily_archive.py'
   workflow_dispatch:
     inputs:
@@ -41,7 +42,7 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -59,9 +60,9 @@ jobs:
           pip install -r requirements.txt
           pip install 'herbie-data[extras]' s3fs
 
-      - name: Patch station map layout
+      - name: Test station map layout
         run: |
-          python scripts/patch_station_map_layout.py
+          python -m unittest discover -s scripts
 
       - name: Build station daily archive
         env:
