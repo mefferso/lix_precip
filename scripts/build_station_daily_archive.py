@@ -25,6 +25,7 @@ DATASETS_TO_ARCHIVE = {
         "lix_station_precip_24h_new_orleans_metro_latest.png",
         "lix_station_precip_24h_southwest_ms_latest.png",
         "lix_station_precip_24h_coastal_la_latest.png",
+        "lix_station_precip_24h_plaquemines_parish_latest.png",
         "lix_station_precip_24h_coastal_ms_latest.png",
         "lix_station_precip_24h_northshore_latest.png",
     ],
@@ -34,6 +35,7 @@ DATASETS_TO_ARCHIVE = {
         "lix_station_air_temp_daily_min_new_orleans_metro_latest.png",
         "lix_station_air_temp_daily_min_southwest_ms_latest.png",
         "lix_station_air_temp_daily_min_coastal_la_latest.png",
+        "lix_station_air_temp_daily_min_plaquemines_parish_latest.png",
         "lix_station_air_temp_daily_min_coastal_ms_latest.png",
         "lix_station_air_temp_daily_min_northshore_latest.png",
     ],
@@ -43,6 +45,7 @@ DATASETS_TO_ARCHIVE = {
         "lix_station_air_temp_daily_max_new_orleans_metro_latest.png",
         "lix_station_air_temp_daily_max_southwest_ms_latest.png",
         "lix_station_air_temp_daily_max_coastal_la_latest.png",
+        "lix_station_air_temp_daily_max_plaquemines_parish_latest.png",
         "lix_station_air_temp_daily_max_coastal_ms_latest.png",
         "lix_station_air_temp_daily_max_northshore_latest.png",
     ],
@@ -53,6 +56,7 @@ REGION_BY_FILENAME_PART = {
     "_new_orleans_metro_": "new_orleans_metro",
     "_southwest_ms_": "southwest_ms",
     "_coastal_la_": "coastal_la",
+    "_plaquemines_parish_": "plaquemines_parish",
     "_coastal_ms_": "coastal_ms",
     "_northshore_": "northshore",
 }
@@ -101,6 +105,7 @@ def base_manifest() -> dict:
             "new_orleans_metro",
             "southwest_ms",
             "coastal_la",
+            "plaquemines_parish",
             "coastal_ms",
             "northshore",
         ],
@@ -123,7 +128,7 @@ def load_manifest() -> dict:
     manifest.setdefault("dates", {})
     manifest.setdefault("skipped_dates", {})
     manifest.setdefault("products", base_manifest()["products"])
-    manifest.setdefault("regions", base_manifest()["regions"])
+    manifest["regions"] = base_manifest()["regions"]
     manifest.setdefault("archive_type", "station_daily")
     return manifest
 

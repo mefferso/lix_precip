@@ -49,6 +49,7 @@ LOCATOR_INSET_BOUNDS_BY_AREA = {
     "baton_rouge_metro": [0.00, 0.00, 0.24, 0.24],
     "new_orleans_metro": [0.76, -0.03, 0.24, 0.24],
     "coastal_ms": [0.76, 0.788, 0.24, 0.24],
+    "plaquemines_parish": [0.76, 0.788, 0.24, 0.24],
 }
 
 CWA_URL = "https://www.weather.gov/source/gis/Shapefiles/WSOM/w_16ap26.zip"
@@ -162,6 +163,18 @@ AREAS = {
             {"name": "Galliano",    "lat": 29.43, "lon": -90.31},
             {"name": "Leeville",    "lat": 29.24, "lon": -90.21},
             {"name": "Grand Isle",    "lat": 29.23, "lon": -90.01},            
+        ],
+    },
+    "plaquemines_parish": {
+        "label": "Plaquemines Parish",
+        "bbox": (-90.22, 28.88, -88.95, 30.00),
+        "cities": [
+            {"name": "Belle Chasse", "lat": 29.8549, "lon": -89.9906},
+            {"name": "Myrtle Grove", "lat": 29.63, "lon": -89.95},
+            {"name": "Pointe a la Hache", "lat": 29.58, "lon": -89.8},
+            {"name": "Port Sulphur", "lat": 29.48, "lon": -89.69},
+            {"name": "Buras", "lat": 29.35, "lon": -89.53},
+            {"name": "Venice", "lat": 29.28, "lon": -89.35},
         ],
     },
     "coastal_ms": {

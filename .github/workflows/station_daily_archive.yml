@@ -1,6 +1,10 @@
 name: Build station daily archive
 
 on:
+  push:
+    paths:
+      - 'scripts/build_lix_obs_archive_maps.py'
+      - 'scripts/build_station_daily_archive.py'
   workflow_dispatch:
     inputs:
       start_date:
@@ -67,7 +71,11 @@ jobs:
           DAYS_BACK: ${{ github.event.inputs.days_back }}
           NO_SKIP_EXISTING: ${{ github.event.inputs.no_skip_existing }}
         run: |
-          if [ -n "$START_DATE" ] && [ -n "$END_DATE" ]; then
+          if [ "${{ github.event_name }}" = "push" ]; then
+            # Regenerate the most recent archived date when region definitions change.
+            LATEST_DATE=$(python -c 'import json; from datetime import date, timedelta; from pathlib import Path; p=Path("docs/archive/station/station_manifest.json"); print(max(json.loads(p.read_text()).get("dates", {}), default=(date.today()-timedelta(days=1)).isoformat()) if p.exists() else (date.today()-timedelta(days=1)).isoformat())')
+            CMD="python scripts/build_station_daily_archive.py --start-date $LATEST_DATE --end-date $LATEST_DATE --no-skip-existing --fail-on-skipped"
+          elif [ -n "$START_DATE" ] && [ -n "$END_DATE" ]; then
             CMD="python scripts/build_station_daily_archive.py --start-date $START_DATE --end-date $END_DATE"
           else
             if [ -z "$DAYS_BACK" ]; then

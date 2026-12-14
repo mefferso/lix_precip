@@ -79,6 +79,11 @@ REGIONS: dict[str, dict[str, Any]] = {
     "bbox": (-91.05, 29.05, -89.70, 30.00),
     "suffix": "_coastal_la",
 },
+    "plaquemines_parish": {
+        "label": "Plaquemines Parish",
+        "bbox": (-90.22, 28.88, -88.95, 30.00),
+        "suffix": "_plaquemines_parish",
+    },
     "coastal_ms": {
         "label": "Coastal MS",
         "bbox": (-89.75, 30.05, -88.25, 30.70),
@@ -90,6 +95,15 @@ REGIONS: dict[str, dict[str, Any]] = {
         "suffix": "_northshore",
     },
 }
+
+PLAQUEMINES_CITIES = [
+    {"name": "Belle Chasse", "lat": 29.8549, "lon": -89.9906},
+    {"name": "Myrtle Grove", "lat": 29.63, "lon": -89.95},
+    {"name": "Pointe a la Hache", "lat": 29.58, "lon": -89.8},
+    {"name": "Port Sulphur", "lat": 29.48, "lon": -89.69},
+    {"name": "Buras", "lat": 29.35, "lon": -89.53},
+    {"name": "Venice", "lat": 29.28, "lon": -89.35},
+]
 
 CITIES = [
     {"name": "Baton Rouge", "lat": 30.4515, "lon": -91.1871},
@@ -342,9 +356,10 @@ def load_geography(plot_bbox: tuple[float, float, float, float] = PLOT_BBOX) -> 
     plot_domain = gpd.GeoDataFrame(geometry=[plot_bounds], crs=4326)
     index_domain = gpd.GeoDataFrame(geometry=[index_bounds], crs=4326)
 
+    city_list = PLAQUEMINES_CITIES if plot_bbox == REGIONS["plaquemines_parish"]["bbox"] else CITIES
     cities = gpd.GeoDataFrame(
-        CITIES,
-        geometry=gpd.points_from_xy([c["lon"] for c in CITIES], [c["lat"] for c in CITIES]),
+        city_list,
+        geometry=gpd.points_from_xy([c["lon"] for c in city_list], [c["lat"] for c in city_list]),
         crs=4326,
     )
     cities = cities[cities.intersects(plot_bounds)].copy()
