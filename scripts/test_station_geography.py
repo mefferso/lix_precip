@@ -56,3 +56,32 @@ class RegionalTests(unittest.TestCase):
             self.assertTrue(ax.bbox.contains(*b.min) and ax.bbox.contains(*b.max))
         for a, b in combinations(boxes, 2):
             self.assertFalse(a.overlaps(b))
+
+    def test_line_dimensions_at_display_width(self):
+        from matplotlib.colors import to_hex
+        from station_geography import county_boundaries, references
+
+        bounds = PROJECT.transform_bounds(*current.REGIONS["new_orleans_metro"]["bbox"])
+        fig, ax = create_map(bounds, "Office", "Rain", "Metro")
+        self.addCleanup(plt.close, fig)
+        ax.set(xlim=bounds[::2], ylim=bounds[1::2], aspect="equal")
+        ax.apply_aspect()
+        references(ax, "new_orleans_metro")
+        x0, y0, x1, y1 = bounds
+        mid = (x0 + x1) / 2
+        counties = gpd.GeoDataFrame(geometry=[box(x0, y0, mid, y1), box(mid, y0, x1, y1)],
+                                    crs=3857)
+        county_boundaries(ax, counties)
+        px = fig.dpi / 72 * 900 / ax.bbox.width
+        expected = [("#fffbeb", 2.6), ("#52525b", 1.4), ("#fffbeb", 3.6),
+                    ("#292d3a", 2.1), ("#fffbeb", 1.8), ("#475569", 1)]
+        self.assertEqual(len(ax.collections), len(expected))
+        for layer, (color, width) in zip(ax.collections, expected):
+            self.assertEqual(to_hex(layer.get_colors()[0]), color)
+            self.assertAlmostEqual(layer.get_linewidths()[0] * px, width)
+            pattern = layer.get_linestyles()[0][1]
+            if layer.get_zorder() == 3:
+                self.assertAlmostEqual(pattern[0] * px, 6)
+                self.assertAlmostEqual(pattern[1] * px, 4)
+            else:
+                self.assertIsNone(pattern)

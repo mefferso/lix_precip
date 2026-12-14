@@ -7,7 +7,7 @@ import numpy as np
 from matplotlib.patches import Rectangle
 from matplotlib.transforms import offset_copy
 
-from station_geography import place_labels, references
+from station_geography import county_boundaries, place_labels, references
 
 DPI = 170
 STROKE = 2.5
@@ -201,8 +201,9 @@ def finish_map(ax, geo, config, points, region_key):
     if not regional:
         draw_inset(ax.figure, geo)
     legend(ax, config, regional)
+    county_boundaries(ax, geo.counties)
     if regional:
-        lines = references(ax, region_key, geo.counties)
+        lines = references(ax, region_key)
         occupied = []
         annotate(ax, points, geo.cities, config, occupied=occupied)
         place_labels(ax, region_key, lines, occupied, available, geo.lix.boundary.union_all())

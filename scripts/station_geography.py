@@ -3,9 +3,12 @@ from functools import lru_cache
 from pathlib import Path
 
 import geopandas as gpd
+from matplotlib import rc_context
+from matplotlib.collections import LineCollection
 from matplotlib.font_manager import FontProperties
 import matplotlib.patheffects as pe
 from pyproj import Transformer
+from shapely import get_parts, line_merge
 from shapely.geometry import box
 from shapely.prepared import prep
 
@@ -57,21 +60,38 @@ def roads():
     return gpd.read_file(ASSETS / "roads.geojson").to_crs(3857)
 
 
-def references(ax, region, counties):
-    """Draw beneath existing state and CWA outlines. Return visible road lines."""
-    _, routes = REGIONAL[region]
-    x, y, right, top = ax.viewLim.extents
-    network = roads()
-    lines = network[network.route.isin(routes)].clip(box(x, y, right, top)).explode(index_parts=False)
+def _stroke(ax, segments, color, width, casing, z, dashed=False):
+    """Lengths in pixels at a 900 px map width, independent of export DPI."""
+    if not segments:
+        return
     pt = ax.bbox.width / 900 * 72 / ax.figure.dpi
-    for layer, color, width, casing, z in [
-        (lines, "#334155", 1.2, 2.8, 2.3),
-        (counties.boundary, "#475569", .9, 1.8, 3),
-    ]:
-        if not layer.empty:
-            layer.plot(ax=ax, color=color, linewidth=width * pt, zorder=z, aspect=None,
-                       path_effects=[pe.withStroke(linewidth=casing * pt, foreground=IVORY)])
-    ax.set(xlabel="", ylabel="")
+    pattern = (0, (6 * pt, 4 * pt)) if dashed else "solid"
+    # Matplotlib normally multiplies dash lengths by linewidth. Keep both
+    # passes in phase and draw all casings before any foreground segments.
+    with rc_context({"lines.scale_dashes": False}):
+        for ink, weight in [(IVORY, casing), (color, width)]:
+            layer = LineCollection(segments, colors=ink, linewidths=weight * pt,
+                                   linestyles=pattern, capstyle="butt", zorder=z)
+            ax.add_collection(layer, autolim=False)
+
+
+def county_boundaries(ax, counties):
+    # Merge coincident sides before dashing so neighbors cannot fill the gaps.
+    edges = counties.boundary.intersection(box(*ax.viewLim.extents))
+    merged = line_merge(edges.union_all())
+    _stroke(ax, [g.coords for g in get_parts(merged) if not g.is_empty],
+            "#475569", 1, 1.8, 3, dashed=True)
+
+
+def references(ax, region):
+    """Return visible route segments for sparse highway labels."""
+    _, routes = REGIONAL[region]
+    network = roads()
+    lines = network[network.route.isin(routes)].clip(
+        box(*ax.viewLim.extents)).explode(index_parts=False)
+    interstate = lines.route.str.startswith("I-")
+    _stroke(ax, [g.coords for g in lines[~interstate].geometry], "#52525B", 1.4, 2.6, 2.3)
+    _stroke(ax, [g.coords for g in lines[interstate].geometry], "#292D3A", 2.1, 3.6, 2.4)
     return lines
 
 
@@ -85,17 +105,16 @@ def place_labels(ax, region, lines, occupied, available, outline):
     halo = [pe.withStroke(linewidth=2 * pt, foreground=IVORY)]
 
     # Matplotlib centers a stroke on the glyph edge. Four pixels leave two outside.
-    city_halo = [pe.withStroke(linewidth=4 * pt, foreground=IVORY)]
+    text_halo = [pe.withStroke(linewidth=4 * pt, foreground=IVORY)]
 
-    def label(name, xy, size, dx=0, dy=0):
+    def label(name, xy, size, dx=0, dy=0, *, route_label=False):
         text = ax.annotate(name, xy, xytext=(dx * pt, dy * pt), textcoords="offset points",
                            ha="left" if dx > 0 else "right" if dx < 0 else "center",
                            va="bottom" if dy > 0 else "top" if dy < 0 else "center",
                            fontproperties=FontProperties(fname=FONT, size=size * pt),
-                           color=INK if size > 11 else "#334155",
-                           path_effects=city_halo if size > 11 else halo,
-                           clip_on=True, zorder=4.8 if size > 11 else 2.6)
-        bounds = text.get_window_extent().padded((2.5 if size > 11 else 2) * scale)
+                           color=INK, path_effects=text_halo,
+                           clip_on=True, zorder=3.5 if route_label else 4.8)
+        bounds = text.get_window_extent().padded(2.5 * scale)
         area = bounds.transformed(ax.transData.inverted())
         if available(bounds, frame, occupied) and not coastline.intersects(box(*area.extents)):
             occupied.append(bounds)
@@ -136,6 +155,6 @@ def place_labels(ax, region, lines, occupied, available, outline):
         for line in sorted(segments, key=lambda g: -g.length):
             if line.length / ax.viewLim.width * 900 < 42:
                 continue
-            if any(label(route, line.interpolate(t, normalized=True).coords[0], 11)
+            if any(label(route, line.interpolate(t, normalized=True).coords[0], 12.5, route_label=True)
                    for t in (.5, .33, .67, .2, .8)):
                 break

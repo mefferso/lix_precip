@@ -547,8 +547,6 @@ def plot_dataset(dataset_key: str, config: dict[str, Any], geo: GeoContext, manu
         print("Skipping current temperature station-contour fallback; RTMA was unavailable, so background remains blank.")
     outside_geom = geo.plot_domain.geometry.iloc[0].difference(geo.lix.geometry.union_all())
     gpd.GeoDataFrame(geometry=[outside_geom], crs=geo.plot_domain.crs).plot(ax=ax, facecolor="white", edgecolor="none", alpha=0.30, zorder=2)
-    if not is_regional:
-        geo.counties.plot(ax=ax, facecolor="none", edgecolor="#9a9a9a", linewidth=0.55, zorder=3)
     geo.states.plot(ax=ax, facecolor="none", edgecolor="#555555", linewidth=1.4, zorder=4)
     geo.lix.boundary.plot(ax=ax, color="black", linewidth=2.2, zorder=5)
     points = df_g
