@@ -14,15 +14,13 @@ from zoneinfo import ZoneInfo
 
 import geopandas as gpd
 import matplotlib.pyplot as plt
-import matplotlib.patheffects as pe
+from station_layout import create_map, finish_map
 import numpy as np
 import pandas as pd
 import requests
 import s3fs
 import xarray as xr
 from matplotlib.colors import BoundaryNorm, ListedColormap
-from matplotlib.patches import Rectangle
-from matplotlib.tri import Triangulation
 from pyproj import Transformer
 from shapely.geometry import box
 
@@ -637,69 +635,6 @@ def thin_label_points_by_distance(
     )
 
 
-def filter_points_to_domain(points: gpd.GeoDataFrame, geo: GeoContext) -> gpd.GeoDataFrame:
-    if points.empty:
-        return points
-    domain_geom = geo.plot_domain.geometry.iloc[0]
-    return points[points.geometry.within(domain_geom)].copy()
-
-
-def draw_legend(fig, config: dict[str, Any], levels: list[float], colors: list[str]) -> None:
-    ax_leg = fig.add_axes([0.03, 0.05, 0.16, 0.52])
-    ax_leg.set_facecolor("white")
-    for s in ax_leg.spines.values():
-        s.set_linewidth(1.5)
-        s.set_color("black")
-    ax_leg.set_xticks([])
-    ax_leg.set_yticks([])
-
-    label_text = config["label"].replace(" Temperature", "\nTemperature")
-    ax_leg.text(0.5, 0.96, label_text, ha="center", va="top", fontsize=14, fontweight="bold", linespacing=1.3)
-    ax_leg.text(0.5, 0.85, f"({config['units']})", ha="center", va="top", fontsize=13, fontweight="bold")
-
-    labels = []
-    for i in range(len(levels) - 1):
-        if i == len(levels) - 2:
-            labels.append(f"> {levels[i]:g}")
-        else:
-            labels.append(f"{levels[i]:g} - {levels[i + 1]:g}")
-    labels = labels[::-1]
-    colors_rev = colors[::-1]
-
-    y0 = 0.77
-    dy = 0.048
-    for i, (label, color) in enumerate(zip(labels, colors_rev)):
-        y = y0 - i * dy
-        ax_leg.add_patch(Rectangle((0.15, y - 0.016), 0.25, 0.03, color=color, transform=ax_leg.transAxes))
-        ax_leg.text(0.48, y - 0.001, label, fontsize=12, va="center", ha="left", fontweight="bold")
-
-
-def draw_inset(fig, geo: GeoContext) -> None:
-    ax_in = fig.add_axes([0.03, 0.60, 0.16, 0.22])
-    ax_in.set_facecolor("#ffffff")
-    for s in ax_in.spines.values():
-        s.set_linewidth(1.5)
-        s.set_color("black")
-
-    geo.states.plot(ax=ax_in, facecolor="#f0f0f0", edgecolor="#555555", linewidth=0.8, zorder=1)
-    geo.lix.plot(ax=ax_in, facecolor="#ffb000", edgecolor="black", linewidth=1.2, zorder=2)
-
-    lbls = gpd.GeoDataFrame(
-        {"name": ["LA", "MS", "AL", "TX", "AR"]},
-        geometry=gpd.points_from_xy([-92.2, -89.6, -86.8, -94.2, -92.5], [31.2, 32.8, 32.8, 31.5, 34.5]),
-        crs=4326,
-    ).to_crs(TARGET_CRS)
-
-    for _, row in lbls.iterrows():
-        ax_in.text(row.geometry.x, row.geometry.y, row["name"], ha="center", va="center", fontsize=9, fontweight="bold", color="#444444")
-
-    minx, miny, maxx, maxy = geo.index_domain.total_bounds
-    ax_in.set_xlim(minx, maxx)
-    ax_in.set_ylim(miny, maxy)
-    ax_in.set_xticks([])
-    ax_in.set_yticks([])
-
-
 def png_name_for_region(base_png: str, region_config: dict[str, Any]) -> str:
     suffix = region_config.get("suffix", "")
     if suffix:
@@ -728,44 +663,11 @@ def plot_dataset(
     cmap.set_under((1, 1, 1, 0))
     norm = BoundaryNorm(levels, cmap.N, clip=False)
 
-    minx, miny, maxx, maxy = geo.plot_domain.total_bounds
     is_regional = region_key != "full"
-
-    fig = plt.figure(figsize=(14, 10) if is_regional else (16, 11.5), facecolor="#ffffff")
-
-    ax_head = fig.add_axes([0.04, 0.90, 0.92, 0.08] if is_regional else [0.05, 0.88, 0.9, 0.12])
-    ax_head.set_facecolor("#ffffff")
-    for s in ax_head.spines.values():
-        s.set_visible(False)
-    ax_head.set_xticks([])
-    ax_head.set_yticks([])
-
+    region_config = region_config or REGIONS[region_key]
     dynamic_title = build_dynamic_title(dataset_key, config, end_utc)
-    region_title = f" - {region_config.get('label', region_key)}" if is_regional else ""
-
-    if is_regional:
-        ax_head.text(0.5, 0.72, TITLE_OFFICE, ha="center", va="center", fontsize=20, fontweight="bold")
-        ax_head.text(0.5, 0.28, f"{dynamic_title}{region_title}", ha="center", va="center", fontsize=16, fontweight="bold")
-    else:
-        ax_head.text(0.5, 0.8, "National Weather Service", ha="center", va="center", fontsize=28, fontweight="bold", style="italic")
-        ax_head.text(0.5, 0.45, TITLE_OFFICE, ha="center", va="center", fontsize=26, fontweight="bold", style="italic")
-        ax_head.text(
-            0.5,
-            0.1,
-            dynamic_title,
-            ha="center",
-            va="center",
-            fontsize=18 if dataset_key == "precip_24h" else 22,
-            fontweight="bold",
-            style="italic",
-        )
-
-    ax = fig.add_axes([0.06, 0.08, 0.88, 0.80] if is_regional else [0.22, 0.05, 0.75, 0.82])
-    ax.set_facecolor("#efefef")
-    for s in ax.spines.values():
-        s.set_linewidth(1.8)
-        s.set_color("black")
-
+    fig, ax = create_map(geo.plot_domain.total_bounds, TITLE_OFFICE, dynamic_title,
+                         region_config["label"] if is_regional else None)
     x_grid = grid_data.get(f"{dataset_key}_x", grid_data.get("x"))
     y_grid = grid_data.get(f"{dataset_key}_y", grid_data.get("y"))
     z_grid = grid_data.get(dataset_key)
@@ -795,67 +697,15 @@ def plot_dataset(
     geo.states.plot(ax=ax, facecolor="none", edgecolor="#555555", linewidth=1.4, zorder=4)
     geo.lix.boundary.plot(ax=ax, color="black", linewidth=2.2, zorder=5)
 
+    points = df_g
     if not is_regional:
-        draw_inset(fig, geo)
-        draw_legend(fig, config, levels, colors)
-
-    # Label rules:
-    # - Full LIX 24h rainfall: hide station labels; MRMS shading carries the full-map signal.
-    # - Zoomed rainfall maps: show local station labels.
-    # - Full temperature maps: thin station labels.
-    # - Zoomed temperature maps: show all labels in the region.
-    if dataset_key == "precip_24h" and region_key == "full":
-        label_points = df_g.head(0)
-    elif region_key == "full":
-        label_points = thin_label_points_by_distance(df_g, value_col=value_col, max_labels=145, min_distance_km=16.0)
-    else:
-        label_points = df_g
-
-    label_points = filter_points_to_domain(label_points, geo)
-
-    for _, row in geo.cities.iterrows():
-        ax.plot(row.geometry.x, row.geometry.y, "o", color="white", markeredgecolor="black", markersize=4.5, zorder=7)
-        ax.text(
-            row.geometry.x,
-            row.geometry.y + 9000,
-            row["name"],
-            color="black",
-            fontsize=10,
-            fontweight="bold",
-            ha="center",
-            va="bottom",
-            path_effects=[pe.withStroke(linewidth=2.5, foreground="white")],
-            zorder=8,
-        )
-
-    for _, row in label_points.iterrows():
-        txt_color = "#ff2d2d" if row["exclude_from_contours"] else "white"
-        ax.text(
-            row.geometry.x,
-            row.geometry.y,
-            config["value_fmt"].format(row[value_col]),
-            fontsize=11,
-            fontweight="bold",
-            ha="center",
-            va="center",
-            color=txt_color,
-            path_effects=[pe.withStroke(linewidth=2.5, foreground="black")],
-            zorder=9,
-        )
-
-    ax.text(0.02, -0.015, config["desc"], transform=ax.transAxes, fontsize=10, ha="left", va="top")
-
-    ax.set_xlim(minx, maxx)
-    ax.set_ylim(miny, maxy)
-    ax.set_xticks([])
-    ax.set_yticks([])
+        points = df_g.head(0) if dataset_key == "precip_24h" else thin_label_points_by_distance(
+            df_g, value_col=value_col, max_labels=145, min_distance_km=16.0)
+    finish_map(ax, geo, config, points, is_regional)
 
     png_name = png_name_for_region(config["png"], region_config)
     png_path = DOCS_DIR / png_name
-    if is_regional:
-        fig.savefig(png_path, dpi=170)
-    else:
-        fig.savefig(png_path, dpi=170, bbox_inches="tight")
+    fig.savefig(png_path)
     plt.close(fig)
 
     return png_name
