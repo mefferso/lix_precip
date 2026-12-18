@@ -5,8 +5,8 @@
   "period_end_local": "2026-12-18T00:00:00-06:00",
   "period_start_utc": "2026-12-17T06:00:00+00:00",
   "period_end_utc": "2026-12-18T06:00:00+00:00",
-  "generated_utc": "2026-12-18T06:40:59.530567+00:00",
-  "station_count": 440,
+  "generated_utc": "2026-12-18T14:02:34.001682+00:00",
+  "station_count": 442,
   "csv": "station_air_temp_daily_min_latest.csv",
   "rows": [
     {
@@ -3087,7 +3087,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 275
+      "count": 287
     },
     {
       "stid": "1687W",
@@ -3253,8 +3253,8 @@
       "nwszone": "",
       "timezone": "America/Chicago",
       "elevation_ft": "183.33",
-      "lat": "30.68533",
-      "lon": "-88.27983",
+      "lat": "30.6855",
+      "lon": "-88.27967",
       "mnet_id": "65",
       "air_temp_min_f": 40.0,
       "valid_time": "2026-12-17T05:40:00-0600",
@@ -3750,6 +3750,28 @@
       "count": 1440
     },
     {
+      "stid": "PRDA1",
+      "name": "PERDIDO RIV FARMS",
+      "state": "AL",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "299.0",
+      "lat": "31.10923",
+      "lon": "-87.55277",
+      "mnet_id": "29",
+      "air_temp_min_f": 40.3,
+      "valid_time": "2026-12-17T00:00:00-0600",
+      "valid_time_utc": "2026-12-17T06:00:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 24
+    },
+    {
       "stid": "USA19",
       "name": "Leaksville",
       "state": "MS",
@@ -3924,6 +3946,28 @@
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
       "count": 115
+    },
+    {
+      "stid": "APRS_EW8557",
+      "name": "EW8557",
+      "state": "FL",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "254.26",
+      "lat": "30.87983",
+      "lon": "-87.5005",
+      "mnet_id": "385",
+      "air_temp_min_f": 41.0,
+      "valid_time": "2026-12-17T23:30:00-0600",
+      "valid_time_utc": "2026-12-18T05:30:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 57
     },
     {
       "stid": "APRS_K0YP",
@@ -4608,6 +4652,28 @@
       "count": 312
     },
     {
+      "stid": "KOPA1",
+      "name": "KOPTIS FARMS",
+      "state": "AL",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "135.0",
+      "lat": "30.52380",
+      "lon": "-87.69797",
+      "mnet_id": "29",
+      "air_temp_min_f": 41.0,
+      "valid_time": "2026-12-17T01:00:00-0600",
+      "valid_time_utc": "2026-12-17T07:00:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 24
+    },
+    {
       "stid": "KPTN",
       "name": "Patterson Memorial",
       "state": "LA",
@@ -4759,7 +4825,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 93
+      "count": 96
     },
     {
       "stid": "USA10",
@@ -4826,28 +4892,6 @@
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
       "count": 115
-    },
-    {
-      "stid": "KOPA1",
-      "name": "KOPTIS FARMS",
-      "state": "AL",
-      "country": "US",
-      "county": "",
-      "cwa": "",
-      "nwszone": "",
-      "timezone": "America/Chicago",
-      "elevation_ft": "135.0",
-      "lat": "30.52380",
-      "lon": "-87.69797",
-      "mnet_id": "29",
-      "air_temp_min_f": 41.4,
-      "valid_time": "2026-12-17T00:00:00-0600",
-      "valid_time_utc": "2026-12-17T06:00:00+00:00",
-      "period_start_local": "2026-12-17T00:00:00-06:00",
-      "period_end_local": "2026-12-18T00:00:00-06:00",
-      "period_start_utc": "2026-12-17T06:00:00+00:00",
-      "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 24
     },
     {
       "stid": "USA4",
@@ -5420,28 +5464,6 @@
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
       "count": 1440
-    },
-    {
-      "stid": "PRDA1",
-      "name": "PERDIDO RIV FARMS",
-      "state": "AL",
-      "country": "US",
-      "county": "",
-      "cwa": "",
-      "nwszone": "",
-      "timezone": "America/Chicago",
-      "elevation_ft": "299.0",
-      "lat": "31.10923",
-      "lon": "-87.55277",
-      "mnet_id": "29",
-      "air_temp_min_f": 42.3,
-      "valid_time": "2026-12-17T06:00:00-0600",
-      "valid_time_utc": "2026-12-17T12:00:00+00:00",
-      "period_start_local": "2026-12-17T00:00:00-06:00",
-      "period_end_local": "2026-12-18T00:00:00-06:00",
-      "period_start_utc": "2026-12-17T06:00:00+00:00",
-      "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 24
     },
     {
       "stid": "0172W",
@@ -6830,6 +6852,28 @@
       "count": 115
     },
     {
+      "stid": "NDBCMBPA1",
+      "name": "8736163 - Middle Bay Port, Mobile Bay, AL",
+      "state": null,
+      "country": null,
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "11.15",
+      "lat": "30.527",
+      "lon": "-88.086",
+      "mnet_id": "286",
+      "air_temp_min_f": 45.5,
+      "valid_time": "2026-12-17T23:54:00-0600",
+      "valid_time_utc": "2026-12-18T05:54:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 97
+    },
+    {
       "stid": "0325W",
       "name": "Woodlawn Beach Middle School",
       "state": "FL",
@@ -6871,7 +6915,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 276
+      "count": 287
     },
     {
       "stid": "2020W",
@@ -7069,7 +7113,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
       "stid": "PCLF1",
@@ -7226,28 +7270,6 @@
       "count": 24
     },
     {
-      "stid": "NDBCMBPA1",
-      "name": "8736163 - Middle Bay Port, Mobile Bay, AL",
-      "state": null,
-      "country": null,
-      "county": "",
-      "cwa": "",
-      "nwszone": "",
-      "timezone": "America/Chicago",
-      "elevation_ft": "11.15",
-      "lat": "30.527",
-      "lon": "-88.086",
-      "mnet_id": "286",
-      "air_temp_min_f": 46.4,
-      "valid_time": "2026-12-17T23:24:00-0600",
-      "valid_time_utc": "2026-12-18T05:24:00+00:00",
-      "period_start_local": "2026-12-17T00:00:00-06:00",
-      "period_end_local": "2026-12-18T00:00:00-06:00",
-      "period_start_utc": "2026-12-17T06:00:00+00:00",
-      "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 96
-    },
-    {
       "stid": "NDBCPCLF1",
       "name": "8729840 - Pensacola, FL",
       "state": "FL",
@@ -7267,7 +7289,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
       "stid": "1313W",
@@ -7329,6 +7351,28 @@
       "air_temp_min_f": 47.0,
       "valid_time": "2026-12-17T05:30:00-0600",
       "valid_time_utc": "2026-12-17T11:30:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 1
+    },
+    {
+      "stid": "COOPATMA1",
+      "name": "ATMORE",
+      "state": "AL",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "300.0",
+      "lat": "31.182",
+      "lon": "-87.439",
+      "mnet_id": "74",
+      "air_temp_min_f": 47.0,
+      "valid_time": "2026-12-17T07:00:00-0600",
+      "valid_time_utc": "2026-12-17T13:00:00+00:00",
       "period_start_local": "2026-12-17T00:00:00-06:00",
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
@@ -7468,6 +7512,28 @@
       "count": 96
     },
     {
+      "stid": "NDBCGDXM6",
+      "name": "Crooked Bayou, Grand Bay Reserve, MS",
+      "state": "MS",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "0.0",
+      "lat": "30.359",
+      "lon": "-88.42",
+      "mnet_id": "286",
+      "air_temp_min_f": 47.1,
+      "valid_time": "2026-12-17T23:45:00-0600",
+      "valid_time_utc": "2026-12-18T05:45:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 96
+    },
+    {
       "stid": "NDBCOBLA1",
       "name": "8737048 - Mobile State Docks, AL",
       "state": "AL",
@@ -7487,7 +7553,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 125
+      "count": 129
     },
     {
       "stid": "NTC8737048",
@@ -7531,7 +7597,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 96
+      "count": 97
     },
     {
       "stid": "USA12",
@@ -7556,28 +7622,6 @@
       "count": 1435
     },
     {
-      "stid": "NDBCGDXM6",
-      "name": "Crooked Bayou, Grand Bay Reserve, MS",
-      "state": "MS",
-      "country": "US",
-      "county": "",
-      "cwa": "",
-      "nwszone": "",
-      "timezone": "America/Chicago",
-      "elevation_ft": "0.0",
-      "lat": "30.359",
-      "lon": "-88.42",
-      "mnet_id": "286",
-      "air_temp_min_f": 47.5,
-      "valid_time": "2026-12-17T02:00:00-0600",
-      "valid_time_utc": "2026-12-17T08:00:00+00:00",
-      "period_start_local": "2026-12-17T00:00:00-06:00",
-      "period_end_local": "2026-12-18T00:00:00-06:00",
-      "period_start_utc": "2026-12-17T06:00:00+00:00",
-      "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 93
-    },
-    {
       "stid": "NDBCBYGL1",
       "name": "8762482 - West Bank 1, Bayou Gauche, LA",
       "state": "LA",
@@ -7597,7 +7641,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 138
+      "count": 142
     },
     {
       "stid": "BYGL1",
@@ -7641,7 +7685,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 23
+      "count": 24
     },
     {
       "stid": "MCGA1",
@@ -7820,6 +7864,28 @@
       "count": 82
     },
     {
+      "stid": "NDBCMCGA1",
+      "name": "8736897 - Coast Guard Sector Mobile, AL",
+      "state": "AL",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "7.22",
+      "lat": "30.649",
+      "lon": "-88.058",
+      "mnet_id": "286",
+      "air_temp_min_f": 48.0,
+      "valid_time": "2026-12-17T23:54:00-0600",
+      "valid_time_utc": "2026-12-18T05:54:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 106
+    },
+    {
       "stid": "WYCM6",
       "name": "Bay Waveland Yacht Club",
       "state": "MS",
@@ -7864,28 +7930,6 @@
       "count": 312
     },
     {
-      "stid": "NDBCMCGA1",
-      "name": "8736897 - Coast Guard Sector Mobile, AL",
-      "state": "AL",
-      "country": "US",
-      "county": "",
-      "cwa": "",
-      "nwszone": "",
-      "timezone": "America/Chicago",
-      "elevation_ft": "7.22",
-      "lat": "30.649",
-      "lon": "-88.058",
-      "mnet_id": "286",
-      "air_temp_min_f": 48.2,
-      "valid_time": "2026-12-17T00:00:00-0600",
-      "valid_time_utc": "2026-12-17T06:00:00+00:00",
-      "period_start_local": "2026-12-17T00:00:00-06:00",
-      "period_end_local": "2026-12-18T00:00:00-06:00",
-      "period_start_utc": "2026-12-17T06:00:00+00:00",
-      "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
-    },
-    {
       "stid": "2162W",
       "name": "Homeland Security & 911 Center",
       "state": "LA",
@@ -7906,6 +7950,28 @@
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
       "count": 115
+    },
+    {
+      "stid": "NDBCWYCM6",
+      "name": "8747437 - Bay Waveland Yacht Club, MS",
+      "state": "MS",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "0.0",
+      "lat": "30.326",
+      "lon": "-89.326",
+      "mnet_id": "286",
+      "air_temp_min_f": 48.4,
+      "valid_time": "2026-12-17T23:54:00-0600",
+      "valid_time_utc": "2026-12-18T05:54:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 106
     },
     {
       "stid": "NORL1",
@@ -8147,7 +8213,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 23
+      "count": 24
     },
     {
       "stid": "NDBCFRWL1",
@@ -8169,29 +8235,29 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
-      "stid": "NDBCWYCM6",
-      "name": "8747437 - Bay Waveland Yacht Club, MS",
-      "state": "MS",
-      "country": "US",
+      "stid": "NDBCAMRL1",
+      "name": "8764227 - LAWMA, Amerada Pass, LA",
+      "state": null,
+      "country": null,
       "county": "",
       "cwa": "",
       "nwszone": "",
       "timezone": "America/Chicago",
       "elevation_ft": "0.0",
-      "lat": "30.326",
-      "lon": "-89.326",
+      "lat": "29.45",
+      "lon": "-91.338",
       "mnet_id": "286",
-      "air_temp_min_f": 49.5,
-      "valid_time": "2026-12-17T01:24:00-0600",
-      "valid_time_utc": "2026-12-17T07:24:00+00:00",
+      "air_temp_min_f": 49.6,
+      "valid_time": "2026-12-17T23:54:00-0600",
+      "valid_time_utc": "2026-12-18T05:54:00+00:00",
       "period_start_local": "2026-12-17T00:00:00-06:00",
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
       "stid": "1871W",
@@ -8370,28 +8436,6 @@
       "count": 1
     },
     {
-      "stid": "NDBCAMRL1",
-      "name": "8764227 - LAWMA, Amerada Pass, LA",
-      "state": null,
-      "country": null,
-      "county": "",
-      "cwa": "",
-      "nwszone": "",
-      "timezone": "America/Chicago",
-      "elevation_ft": "0.0",
-      "lat": "29.45",
-      "lon": "-91.338",
-      "mnet_id": "286",
-      "air_temp_min_f": 50.0,
-      "valid_time": "2026-12-17T23:30:00-0600",
-      "valid_time_utc": "2026-12-18T05:30:00+00:00",
-      "period_start_local": "2026-12-17T00:00:00-06:00",
-      "period_end_local": "2026-12-18T00:00:00-06:00",
-      "period_start_utc": "2026-12-17T06:00:00+00:00",
-      "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
-    },
-    {
       "stid": "NWCL1",
       "name": "New Canal Station",
       "state": "LA",
@@ -8521,7 +8565,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 104
+      "count": 105
     },
     {
       "stid": "1826W",
@@ -8675,7 +8719,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 91
+      "count": 92
     },
     {
       "stid": "NDBCEFLA1",
@@ -8697,7 +8741,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 96
+      "count": 97
     },
     {
       "stid": "1819W",
@@ -8829,7 +8873,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
       "stid": "1872W",
@@ -8873,7 +8917,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
       "stid": "PTBM6",
@@ -8939,7 +8983,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 141
+      "count": 145
     },
     {
       "stid": "NDBCSHBL1",
@@ -8961,7 +9005,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
       "stid": "NTC8762075",
@@ -9005,7 +9049,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
       "stid": "DILA1",
@@ -9049,7 +9093,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 91
+      "count": 92
     },
     {
       "stid": "NDBCFRMA1",
@@ -9071,7 +9115,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 96
+      "count": 97
     },
     {
       "stid": "NTC8734383",
@@ -9115,7 +9159,29 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 23
+      "count": 24
+    },
+    {
+      "stid": "GCLUML1",
+      "name": "LUMCON 101 - Marne Center, LA",
+      "state": "LA",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "0.0",
+      "lat": "29.2533",
+      "lon": "-90.6633",
+      "mnet_id": "315",
+      "air_temp_min_f": 53.8,
+      "valid_time": "2026-12-17T23:30:00-0600",
+      "valid_time_utc": "2026-12-18T05:30:00+00:00",
+      "period_start_local": "2026-12-17T00:00:00-06:00",
+      "period_end_local": "2026-12-18T00:00:00-06:00",
+      "period_start_utc": "2026-12-17T06:00:00+00:00",
+      "period_end_utc": "2026-12-18T06:00:00+00:00",
+      "count": 96
     },
     {
       "stid": "GISL1",
@@ -9159,29 +9225,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
-    },
-    {
-      "stid": "GCLUML1",
-      "name": "LUMCON 101 - Marne Center, LA",
-      "state": "LA",
-      "country": "US",
-      "county": "",
-      "cwa": "",
-      "nwszone": "",
-      "timezone": "America/Chicago",
-      "elevation_ft": "0.0",
-      "lat": "29.2533",
-      "lon": "-90.6633",
-      "mnet_id": "315",
-      "air_temp_min_f": 55.2,
-      "valid_time": "2026-12-17T21:30:00-0600",
-      "valid_time_utc": "2026-12-18T03:30:00+00:00",
-      "period_start_local": "2026-12-17T00:00:00-06:00",
-      "period_end_local": "2026-12-18T00:00:00-06:00",
-      "period_start_utc": "2026-12-17T06:00:00+00:00",
-      "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 90
+      "count": 106
     },
     {
       "stid": "GCKATA1",
@@ -9225,7 +9269,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 92
+      "count": 93
     },
     {
       "stid": "NDBCEINL1",
@@ -9247,7 +9291,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 96
+      "count": 97
     },
     {
       "stid": "1815W",
@@ -9313,7 +9357,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 105
+      "count": 106
     },
     {
       "stid": "KSPR",
@@ -9401,7 +9445,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 67
+      "count": 74
     },
     {
       "stid": "GC42067",
@@ -9423,7 +9467,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 67
+      "count": 74
     },
     {
       "stid": "NLOF1",
@@ -9555,7 +9599,7 @@
       "period_end_local": "2026-12-18T00:00:00-06:00",
       "period_start_utc": "2026-12-17T06:00:00+00:00",
       "period_end_utc": "2026-12-18T06:00:00+00:00",
-      "count": 23
+      "count": 24
     },
     {
       "stid": "NDBC42354",
