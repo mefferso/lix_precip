@@ -5,8 +5,8 @@
   "period_end_local": "2026-12-28T00:00:00-06:00",
   "period_start_utc": "2026-12-27T06:00:00+00:00",
   "period_end_utc": "2026-12-28T06:00:00+00:00",
-  "generated_utc": "2026-12-28T08:09:58.086008+00:00",
-  "station_count": 435,
+  "generated_utc": "2026-12-28T19:04:36.642149+00:00",
+  "station_count": 437,
   "csv": "station_air_temp_daily_max_latest.csv",
   "rows": [
     {
@@ -997,7 +997,7 @@
       "period_end_local": "2026-12-28T00:00:00-06:00",
       "period_start_utc": "2026-12-27T06:00:00+00:00",
       "period_end_utc": "2026-12-28T06:00:00+00:00",
-      "count": 59
+      "count": 60
     },
     {
       "stid": "BUOY_4200067",
@@ -1019,7 +1019,7 @@
       "period_end_local": "2026-12-28T00:00:00-06:00",
       "period_start_utc": "2026-12-27T06:00:00+00:00",
       "period_end_utc": "2026-12-28T06:00:00+00:00",
-      "count": 56
+      "count": 60
     },
     {
       "stid": "NDBCGISL1",
@@ -9228,6 +9228,28 @@
       "count": 96
     },
     {
+      "stid": "GCMHPA1",
+      "name": "MHPA - Meaher Park, AL",
+      "state": "AL",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "0.0",
+      "lat": "30.6671",
+      "lon": "-87.9365",
+      "mnet_id": "315",
+      "air_temp_max_f": 53.6,
+      "valid_time": "2026-12-27T03:00:00-0600",
+      "valid_time_utc": "2026-12-27T09:00:00+00:00",
+      "period_start_local": "2026-12-27T00:00:00-06:00",
+      "period_end_local": "2026-12-28T00:00:00-06:00",
+      "period_start_utc": "2026-12-27T06:00:00+00:00",
+      "period_end_utc": "2026-12-28T06:00:00+00:00",
+      "count": 2
+    },
+    {
       "stid": "LAUM6",
       "name": "WAUSAU",
       "state": "MS",
@@ -9512,6 +9534,28 @@
       "period_start_utc": "2026-12-27T06:00:00+00:00",
       "period_end_utc": "2026-12-28T06:00:00+00:00",
       "count": 126
+    },
+    {
+      "stid": "COOPWAYM6",
+      "name": "WAYNESBORO 2 W",
+      "state": "MS",
+      "country": "US",
+      "county": "",
+      "cwa": "",
+      "nwszone": "",
+      "timezone": "America/Chicago",
+      "elevation_ft": "200.0",
+      "lat": "31.6773",
+      "lon": "-88.6709",
+      "mnet_id": "73",
+      "air_temp_max_f": 36.0,
+      "valid_time": "2026-12-27T07:00:00-0600",
+      "valid_time_utc": "2026-12-27T13:00:00+00:00",
+      "period_start_local": "2026-12-27T00:00:00-06:00",
+      "period_end_local": "2026-12-28T00:00:00-06:00",
+      "period_start_utc": "2026-12-27T06:00:00+00:00",
+      "period_end_utc": "2026-12-28T06:00:00+00:00",
+      "count": 1
     },
     {
       "stid": "UP172",
